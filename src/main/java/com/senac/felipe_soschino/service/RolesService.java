@@ -1,6 +1,7 @@
 package com.senac.felipe_soschino.service;
 
 import com.senac.felipe_soschino.entity.RoleName;
+import com.senac.felipe_soschino.entity.Roles;
 import com.senac.felipe_soschino.repository.RolesRepository;
 import org.springframework.stereotype.Service;
 
@@ -14,7 +15,8 @@ public class RolesService {
         this.repository = rolesRepository;
     }
 
-    public Role getRoleByName(RoleName roleName){
-        return repository.findByName(roleName);
+
+    public Roles getRolesByName(RoleName roleName){
+        return repository.findByNome(roleName).orElse(null);
     }
 }

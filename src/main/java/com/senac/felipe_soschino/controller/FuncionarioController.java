@@ -1,6 +1,7 @@
 package com.senac.felipe_soschino.controller;
 
 
+import com.senac.felipe_soschino.dto.RecoveryJwtTokenDto;
 import com.senac.felipe_soschino.dto.request.FuncionarioDTOLoginRequest;
 import com.senac.felipe_soschino.dto.request.FuncionarioDTORequest;
 import com.senac.felipe_soschino.dto.request.FuncionarioDTOUpdateRequest;
@@ -59,7 +60,7 @@ public class FuncionarioController {
 
     @PostMapping("/login")
     @Operation(summary = "Realizar Login",description = "")
-    public ResponseEntity<FuncionarioDTOLoginResponse> login(@RequestBody FuncionarioDTOLoginRequest usuarioDTOLoginRequest) {
+    public ResponseEntity<RecoveryJwtTokenDto> login(@RequestBody FuncionarioDTOLoginRequest usuarioDTOLoginRequest) {
         System.out.println(">>> Entrou no endpoint de login");
         return ResponseEntity.ok(funcionarioService.login(usuarioDTOLoginRequest));
 
